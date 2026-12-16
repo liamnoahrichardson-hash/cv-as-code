@@ -1,0 +1,8 @@
+{
+  "name": "slate",
+  "note": "Neutral general theme: Sora + Inter, one quiet slate-blue accent instead of the slide pink.",
+  "display": "Sora", "body": "Inter", "label": "Inter",
+  "label_upper": true,
+  "ink": "#1F1D1B", "text": "#3A3A3A", "soft": "#6E6E6E", "line": "#E4E0DA",
+  "accent": "#2F4A63", "paper": "#F3F2EE", "panel": "#FFFFFF", "band": "#1F1D1B"
+}

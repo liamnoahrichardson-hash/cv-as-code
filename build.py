@@ -206,7 +206,7 @@ a {{ color:var(--accent); text-decoration:none; }}
 .proof li {{ margin:0 0 2.5pt; }}
 .proof .url {{ color:var(--soft); font-size:8.2pt; }}
 .figures {{ border-top:0.8pt solid var(--ink); border-bottom:0.8pt solid var(--line); padding:5pt 0 4pt; font-size:8.9pt; margin:0; }}
-.figures b {{ font-family:var(--display); font-size:10.5pt; }}
+.figures b {{ font-family:var(--display); font-size:10pt; }}
 .fig {{ white-space:nowrap; }}
 .figures .sep {{ color:var(--soft); }}
 .case {{ margin:0 0 4.5pt; }}
