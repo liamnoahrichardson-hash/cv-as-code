@@ -1,0 +1,6 @@
+# personal CV content and builds never leave this machine
+content/private/
+out/
+.venv/
+__pycache__/
+.DS_Store

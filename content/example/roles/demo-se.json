@@ -1,0 +1,7 @@
+{
+  "target": { "company": "Example Labs", "keywords": { "must": ["Solutions Engineer", "Python", "API"], "nice": ["diffusion"] } },
+  "headline": "Solutions Engineer | APIs, evaluations and developer tools",
+  "blocks": [ { "id": "pitch", "type": "pitch", "title": "Where I would help Example Labs",
+    "items": [ { "lead": "Evaluations with an exit condition.", "text": "Every evaluation I run has success criteria the customer signs first." } ] } ],
+  "order": ["pitch", "figures", "experience", "skills"]
+}

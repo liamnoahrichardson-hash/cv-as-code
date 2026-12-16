@@ -1,0 +1,81 @@
+{
+  "theme": "default",
+  "layout": {
+    "pages": 1,
+    "header": "slide",
+    "min_fill": 0.3
+  },
+  "meta": {
+    "title": "Alex Example CV",
+    "description": "Example CV for cv-as-code.",
+    "keywords": [
+      "Solutions Engineer",
+      "APIs",
+      "Python"
+    ]
+  },
+  "name": "Alex Example",
+  "headline": "Solutions Engineer | APIs and developer tools",
+  "contact": [
+    {
+      "text": "Berlin, Germany"
+    },
+    {
+      "text": "alex@example.com",
+      "href": "mailto:alex@example.com"
+    }
+  ],
+  "lede": {
+    "main": "I help engineering teams adopt APIs without a long project.",
+    "tail": "Six years in presales for developer tools, from first call to production."
+  },
+  "blocks": [
+    {
+      "id": "figures",
+      "type": "figures",
+      "title": "Track record",
+      "items": [
+        {
+          "v": "€1.2M",
+          "c": "new ARR in 2025"
+        },
+        {
+          "v": "40",
+          "c": "integrations shipped"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "jobs",
+      "title": "Experience",
+      "items": [
+        {
+          "id": "acme",
+          "org": "Acme Cloud",
+          "ctx": "API platform, Berlin",
+          "dates": "2021 - Present",
+          "titles": [
+            "Senior Solutions Engineer"
+          ],
+          "bullets": [
+            "Ran technical evaluations for enterprise customers against success criteria agreed before day one.",
+            "Built the sample apps the sales team demos from."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "title": "Skills",
+      "items": [
+        {
+          "id": "tech",
+          "k": "Technical",
+          "v": "REST APIs, Python, TypeScript, SSO"
+        }
+      ]
+    }
+  ]
+}
