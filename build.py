@@ -130,6 +130,19 @@ def block_html(b):
             if j.get("text"):
                 h.append(f'<p>{rich(j["text"])}</p>')
             h.append("</div>")
+    elif t == "receipts":
+        # claim, the evidence behind it, and how much of it was mine
+        h.append('<table class="receipts"><thead><tr><th>Claim</th><th>Receipt</th><th>My part</th></tr></thead><tbody>')
+        for i in b["items"]:
+            h.append(f'<tr><td>{rich(i["claim"])}</td><td>{rich(i["receipt"])}</td><td class="role">{rich(i["role"])}</td></tr>')
+        h.append("</tbody></table>")
+    elif t == "decisions":
+        for i in b["items"]:
+            h.append(f'<div class="decision"><h3>{rich(i["title"])} <span>| {rich(i["ctx"])}</span></h3>')
+            for k in ("situation", "call", "tradeoff", "result"):
+                if i.get(k):
+                    h.append(f'<p><span class="dl">{DECISION_LABELS[k]}</span> {rich(i[k])}</p>')
+            h.append("</div>")
     elif t == "skills":
         h += [f'<p class="skill"><b>{esc(i["k"])}:</b> {rich(i["v"])}</p>' for i in b["items"]]
     else:
@@ -138,11 +151,15 @@ def block_html(b):
     return "\n".join(h)
 
 
+DECISION_LABELS = {"situation": "Situation", "call": "My call", "tradeoff": "What it cost", "result": "Result"}
+
+
 def header_html(cv, variant):
     # each item stays on one line, so a URL is never split for the text extractor
-    contact = " | ".join(
-        '<span class="ci">' + (f'<a href="{esc(c["href"])}">{esc(c["text"])}</a>' if c.get("href") else esc(c["text"])) + "</span>"
-        for c in cv["contact"])
+    # the separator travels with the item after it, so a line never ends on a bare "|"
+    contact = " ".join(
+        ("<br>" if c.get("br") else "") + '<span class="ci">' + ("| " if n and not c.get("br") else "") + (f'<a href="{esc(c["href"])}">{esc(c["text"])}</a>' if c.get("href") else esc(c["text"])) + "</span>"
+        for n, c in enumerate(cv["contact"]))
     lede = f'{rich(cv["lede"]["main"])} <em>{rich(cv["lede"]["tail"])}</em>'
     return f"""<header class="hd hd-{variant}">
   <h1>{esc(cv["name"])}</h1>
@@ -164,6 +181,13 @@ def font_faces(th):
             out.append(f'@font-face{{font-family:"{fam}";font-weight:{w};font-style:normal;'
                        f'src:url(data:font/woff2;base64,{b64}) format("woff2");}}')
     return "\n".join(out)
+
+
+EDITORIAL = """
+h2 { font-family:var(--display); font-weight:600; font-size:12pt; text-transform:none; color:var(--ink);
+  border-top:0.8pt solid var(--ink); padding-top:4pt; margin:11pt 0 5pt; }
+.lede em { color:var(--soft); }
+"""
 
 
 def css(th, variant):
@@ -216,9 +240,18 @@ ul.b {{ margin:0; padding-left:11pt; }}
 ul.b li {{ margin:0 0 1.6pt; }}
 ul.b li::marker, .proof li::marker {{ color:var(--accent); }}
 .skill {{ margin:0 0 2.5pt; }}
+table.receipts {{ width:100%; border-collapse:collapse; font-size:8.5pt; margin:1pt 0 2pt; }}
+.receipts th {{ text-align:left; font-weight:600; color:var(--soft); font-size:7.8pt; border-bottom:0.8pt solid var(--ink); padding:0 6pt 2pt 0; }}
+.receipts td {{ vertical-align:top; border-bottom:0.5pt solid var(--line); padding:2.6pt 6pt 2.6pt 0; }}
+.receipts td:first-child {{ color:var(--ink); font-weight:600; width:34%; }}
+.receipts td.role {{ color:var(--accent); white-space:nowrap; width:11%; }}
+.decision {{ margin:0 0 5pt; break-inside:avoid; }}
+.decision p {{ margin:0 0 1.2pt; }}
+.dl {{ font-weight:600; color:var(--accent); }}
 .pagebreak {{ break-before:page; }}
 .dense {{ font-size:8.3pt; line-height:1.34; }}
 mark.todo {{ background:#FFE3EA; color:#B4234F; padding:0 2pt; }}
+{EDITORIAL if th.get("h2_serif") else ""}
 @media print {{
   html, body {{ background:#fff; }}
   body {{ margin:0; max-width:none; padding:0; }}
@@ -291,6 +324,14 @@ def render_txt(cv):
                 L += [f"- {strip_tags(x)}" for x in j.get("bullets", [])]
                 if j.get("text"):
                     L.append(strip_tags(j["text"]))
+                L.append("")
+        elif t == "receipts":
+            L += [f"- {strip_tags(i['claim'])}. Receipt: {strip_tags(i['receipt'])}. My part: {strip_tags(i['role'])}"
+                  for i in b["items"]]
+        elif t == "decisions":
+            for i in b["items"]:
+                L.append(f"{strip_tags(i['title'])} | {strip_tags(i['ctx'])}")
+                L += [f"{DECISION_LABELS[k]}: {strip_tags(i[k])}" for k in ("situation", "call", "tradeoff", "result") if i.get(k)]
                 L.append("")
         elif t == "skills":
             L += [f"{i['k']}: {strip_tags(i['v'])}" for i in b["items"]]

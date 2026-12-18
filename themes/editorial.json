@@ -1,0 +1,17 @@
+{
+  "name": "editorial",
+  "note": "Warm white, charcoal, one rust accent. Serif headlines (Source Serif 4) over Inter body: a strategy memo, not a form.",
+  "display": "Source Serif 4",
+  "body": "Inter",
+  "label": "Inter",
+  "label_upper": false,
+  "ink": "#1C1B19",
+  "text": "#33312E",
+  "soft": "#6B6862",
+  "line": "#E2DED6",
+  "accent": "#9A3412",
+  "paper": "#F7F5F0",
+  "panel": "#FFFFFF",
+  "band": "#1C1B19",
+  "h2_serif": true
+}
